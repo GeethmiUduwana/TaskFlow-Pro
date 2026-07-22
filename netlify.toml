@@ -1,0 +1,12 @@
+[build]
+  base = "backend"
+  command = "npm install && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/api/*"
+  status = 200
