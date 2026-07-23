@@ -1,6 +1,9 @@
 {
   "name": "taskflow-pro-backend",
   "version": "1.0.0",
+   "engines": {
+    "node": "20.x"
+  },
   "description": "TaskFlow Pro Backend API - Built with Express, TypeScript, Prisma, MySQL & Clean Architecture",
   "main": "dist/server.js",
   "scripts": {
