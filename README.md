@@ -1,6 +1,6 @@
 # TaskFlow Pro - Production-Grade Task Management System
 
-> **Last Updated:** 21st July, 2026
+> **Last Updated:** 23rd July, 2026
 
 ![TaskFlow Pro Banner](https://img.shields.io/badge/TaskFlow-Pro-0c8de9?style=for-the-badge&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
@@ -10,6 +10,15 @@
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
 
 TaskFlow Pro is an enterprise-grade full-stack **Task Management System** developed for **Koncepthive Technical Assessment** for the **Intern - Full Stack Web Developer** position.
+
+---
+
+## Live Deployment
+
+| Service | URL |
+| :--- | :--- |
+| **Frontend (Vercel)** | https://frontend-alpha-nine-95.vercel.app |
+| **Backend API (Railway)** | https://backend-production-e173.up.railway.app |
 
 ---
 
@@ -220,28 +229,33 @@ npm test
 
 ## 🚢 Production Deployment Guide
 
+### Live Deployment URLs
+- **Frontend**: https://frontend-alpha-nine-95.vercel.app
+- **Backend API**: https://backend-production-e173.up.railway.app
+
 ### 1. Frontend Deployment (Vercel)
 - **Framework Preset**: Vite
 - **Root Directory**: `frontend`
 - **Build Command**: `npm run build`
 - **Output Directory**: `dist`
 - **Environment Variables**:
-  - `VITE_API_BASE_URL`: `https://your-backend-render-app.onrender.com/api`
+  - `VITE_API_BASE_URL`: `https://backend-production-e173.up.railway.app/api`
 
-### 2. Backend Deployment (Render)
-- **Environment**: Node
+### 2. Backend Deployment (Railway)
+- **Runtime**: Node.js 20 (Docker)
 - **Root Directory**: `backend`
 - **Build Command**: `npm install && npx prisma generate && npm run build`
-- **Start Command**: `npx prisma db push && node dist/server.js`
+- **Start Command**: `npx prisma db push --skip-generate && node dist/server.js`
 - **Environment Variables**:
   - `PORT`: `5000`
   - `DATABASE_URL`: `mysql://<user>:<pass>@<railway-mysql-host>:3306/<dbname>`
   - `JWT_SECRET`: `<strong_secret_key>`
   - `JWT_REFRESH_SECRET`: `<strong_refresh_secret_key>`
+  - `NODE_ENV`: `production`
 
-### 3. Database Deployment (Railway MySQL / PlanetScale)
-- Provision a MySQL database instance.
-- Copy the Connection String into `DATABASE_URL`.
+### 3. Database Deployment (Railway MySQL)
+- Provisioned a MySQL 9.4 database instance on Railway.
+- Connection string copied into `DATABASE_URL`.
 
 ---
 
